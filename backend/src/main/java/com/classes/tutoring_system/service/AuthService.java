@@ -1,0 +1,36 @@
+package com.classes.tutoring_system.service;
+
+import com.classes.tutoring_system.Jwt.CustomUserDetailsService;
+import com.classes.tutoring_system.Jwt.JwtService;
+import com.classes.tutoring_system.dto.LoginRequest;
+import com.classes.tutoring_system.dto.LoginResponse;
+import com.classes.tutoring_system.entities.User;
+import com.classes.tutoring_system.repositories.UserRepo;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import com.classes.tutoring_system.SecurityConfig;
+
+@Service
+@RequiredArgsConstructor
+public class AuthService {
+    private final UserRepo userRepo;
+    private final PasswordEncoder encoder;
+    private final CustomUserDetailsService customUserDetailsService;
+    private final JwtService jwtService;
+
+    public LoginResponse authUser(LoginRequest request){
+        System.out.println("AUTH ATTEMPT: " + request.getEmail());
+        User user = userRepo.findByEmail(request.getEmail()).orElseThrow();
+
+        if(!encoder.matches(request.getPassword(), user.getPassword())){
+            throw new RuntimeException("Wrong password");
+        }
+
+        UserDetails userDetails = customUserDetailsService.loadUserByUsername(user.getEmail());
+        String token = jwtService.generateToken(userDetails);
+
+        return new LoginResponse(user.getId(), user.getEmail(), user.getRole(), token);
+    }
+}
