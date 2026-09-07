@@ -1,6 +1,6 @@
 package com.classes.tutoring_system.entities;
 
-import com.classes.tutoring_system.Role;
+import com.classes.tutoring_system.enums.Role;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

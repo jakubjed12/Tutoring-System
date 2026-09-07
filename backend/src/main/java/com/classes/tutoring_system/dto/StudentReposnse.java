@@ -1,6 +1,6 @@
 package com.classes.tutoring_system.dto;
 
-import com.classes.tutoring_system.Role;
+import com.classes.tutoring_system.enums.Role;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 

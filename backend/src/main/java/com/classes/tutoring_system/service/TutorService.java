@@ -1,12 +1,9 @@
 package com.classes.tutoring_system.service;
 
-import com.classes.tutoring_system.Role;
-import com.classes.tutoring_system.dto.StudentReposnse;
-import com.classes.tutoring_system.dto.StudentRequest;
+import com.classes.tutoring_system.enums.Role;
 import com.classes.tutoring_system.dto.TutorRequest;
 import com.classes.tutoring_system.dto.TutorResponse;
 import com.classes.tutoring_system.entities.Tutor;
-import com.classes.tutoring_system.repositories.StudentRepo;
 import com.classes.tutoring_system.repositories.TutorRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
