@@ -21,11 +21,9 @@ public class Lesson {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
-    @Column(nullable = false)
     @ManyToOne
     @JoinColumn(name = "tutor_id")
     private Tutor tutor;
-    @Column(nullable = false)
     @ManyToOne
     @JoinColumn(name = "student_id")
     private Student student;
