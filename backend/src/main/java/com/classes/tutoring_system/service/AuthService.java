@@ -7,10 +7,16 @@ import com.classes.tutoring_system.dto.LoginResponse;
 import com.classes.tutoring_system.entities.User;
 import com.classes.tutoring_system.repositories.UserRepo;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.classes.tutoring_system.SecurityConfig;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -32,5 +38,16 @@ public class AuthService {
         String token = jwtService.generateToken(userDetails);
 
         return new LoginResponse(user.getId(), user.getEmail(), user.getRole(), token);
+    }
+    @Bean
+    CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of("http://localhost:5173"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("*"));
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
     }
 }
