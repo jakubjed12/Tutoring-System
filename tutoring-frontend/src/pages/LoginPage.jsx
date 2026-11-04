@@ -12,7 +12,7 @@ function LoginPage(){
         try{
             const data = await login(email, password);
             localStorage.setItem("token", data.token);
-            navigate("/dashboard")
+            navigate("/");
         }catch (err){
             setErr("Nieprawidłowy email lub hasło")
         }   
@@ -32,6 +32,7 @@ function LoginPage(){
             />
             <button onClick={handleLogin}>Zaloguj się</button>
             {err && <p style={{color:"red"}}>{err}</p>}
+            <button onClick={() => navigate("/register")}>Zarejestruj się</button>
         </div>
     );
 }

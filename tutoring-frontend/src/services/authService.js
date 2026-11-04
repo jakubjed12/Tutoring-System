@@ -6,11 +6,11 @@ export const login = async (email, password) => {
 }
 
 export const registerStudent = async (data) => {
-    const response = await api.post("/api/students")
+    const response = await api.post("/api/students", data)
     return response.data;
 }
 
 export const registerTutor = async (data) => {
-    const response = await api.post("/api/tutors")
+    const response = await api.post("/api/tutors", data)
     return response.data;
 }

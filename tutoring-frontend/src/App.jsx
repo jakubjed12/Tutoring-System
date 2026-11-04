@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route} from 'react-router-dom'
 import LoginPage from './pages/LoginPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
 
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
           <DashboardPage />
         </ProtectedRoute>
         }/>
+      <Route path="/register" element={<RegisterPage />} />
     </Routes>
   </BrowserRouter>
  );
