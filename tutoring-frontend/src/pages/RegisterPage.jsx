@@ -66,12 +66,14 @@ function RegisterPage(){
                         })
                         }       
 >
-                                <option value="Matematyka">Matematyka</option>
-                                <option value="Angielski">Angielski</option>
-                                <option value="Niemiecki">Niemiecki</option>
-                                <option value="Fizyka">Fizyka</option>
-                                <option value="Chemia">Chemia</option>
-                                <option value="Biologia">Biologia</option>
+                                <option value="MATEMATYKA">Matematyka</option>
+                                <option value="JĘZYK_ANGIELSKI">Angielski</option>
+                                <option value="HISTORIA">Historia</option>
+                                <option value="FIZYKA">Fizyka</option>
+                                <option value="CHEMIA">Chemia</option>
+                                <option value="BIOLOGIA">Biologia</option>
+                                <option value="JĘZYK_POLSKI">Język polski</option>
+                                <option value="GEOGRAFIA">Geografia</option>
                             </select>
                             <input type="number" name="hourlyRate" placeholder="Stawka godzinowa" onChange={handleChange} value={form.hourlyRate || ""} required/>
                         </>
