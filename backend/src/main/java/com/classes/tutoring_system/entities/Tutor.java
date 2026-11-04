@@ -1,5 +1,6 @@
 package com.classes.tutoring_system.entities;
 
+import com.classes.tutoring_system.enums.Subject;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,7 +21,7 @@ public class Tutor extends User{
     @ElementCollection
     @CollectionTable(name = "tutor_subjects", joinColumns = @JoinColumn(name="tutor_id"))
     @Column(name = "subjects")
-    private List<String> subjects = new ArrayList<>();
+    private Subject subject;
 
     @Column(nullable = false)
     private BigDecimal hourlyRate;

@@ -23,7 +23,7 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 @RequiredArgsConstructor
 public class SecurityConfig {
 
-    private final String[] WHITE_LIST_URL = {"/api/auth/**", "/api/health", "/api/students"};
+    private final String[] WHITE_LIST_URL = {"/api/auth/**", "/api/health", "/api/students", "/api/tutors"};
     private final AuthTokenFilter authTokenFilter;
     private final AuthEntryPointJwt authEntryPointJwt;
     private final AuthenticationProviderConfig authenticationProviderConfig;

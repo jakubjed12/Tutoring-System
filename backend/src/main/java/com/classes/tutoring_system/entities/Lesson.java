@@ -30,6 +30,7 @@ public class Lesson {
     @Column(nullable = false)
     private String name;
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private Subject subject;
     @Column(nullable = false)
     private int durationMin;
@@ -38,6 +39,7 @@ public class Lesson {
     @Column(nullable = false)
     private BigDecimal price;
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private Status status;
 
 }
