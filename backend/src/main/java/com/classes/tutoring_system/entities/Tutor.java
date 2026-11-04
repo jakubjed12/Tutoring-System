@@ -18,10 +18,11 @@ import java.util.List;
 public class Tutor extends User{
 
 
-    @ElementCollection
-    @CollectionTable(name = "tutor_subjects", joinColumns = @JoinColumn(name="tutor_id"))
-    @Column(name = "subjects")
-    private Subject subject;
+    @ElementCollection(targetClass = Subject.class)                                                                                                         
+    @CollectionTable(name = "tutor_subjects", joinColumns = @JoinColumn(name = "tutor_id"))                                                                 
+    @Enumerated(EnumType.STRING)                                                                                                                            
+    @Column(name = "subject")   
+    private List<Subject> subjects = new ArrayList<>();      
 
     @Column(nullable = false)
     private BigDecimal hourlyRate;
