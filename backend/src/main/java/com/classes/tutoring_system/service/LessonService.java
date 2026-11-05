@@ -14,6 +14,8 @@ import com.classes.tutoring_system.repositories.TutorRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class LessonService {
@@ -75,5 +77,25 @@ public class LessonService {
         LessonResponse response = new LessonResponse(saved.getId(), saved.getName(), tutorSummary, studentSummary, saved.getSubject(), saved.getDurationMin(), saved.getStartTime(), saved.getPrice(), saved.getStatus());
         return response;
 
+    }
+
+    public List<LessonResponse> findLessonByStudentId(Long studentid){
+        return lessonRepo.findByStudentId(studentid).stream().map(this::toResponse).toList();
+    }
+    public List<LessonResponse> findLessonByTutorId(Long tutorid){
+        return lessonRepo.findByTutorId(tutorid).stream().map(this::toResponse).toList();
+    }
+    public LessonResponse updateLessonStatus(Long id, Status status){
+        Lesson l = lessonRepo.findById(id).orElseThrow();
+        l.setStatus(status);
+        Lesson saved = lessonRepo.save(l);
+        return toResponse(l);
+    }
+
+
+    public LessonResponse toResponse(Lesson l){
+        TutorSummary tutorSummary = new TutorSummary(l.getTutor().getId(), l.getTutor().getFirstName(), l.getTutor().getLastName());
+        StudentSummary studentSummary = new StudentSummary(l.getStudent().getId(), l.getStudent().getFirstName(), l.getStudent().getLastName());
+        return (new LessonResponse(l.getId(), l.getName(), tutorSummary, studentSummary, l.getSubject(), l.getDurationMin(), l.getStartTime(), l.getPrice(), l.getStatus()));
     }
 }

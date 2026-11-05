@@ -2,9 +2,12 @@ package com.classes.tutoring_system.controller;
 
 import com.classes.tutoring_system.dto.LessonRequest;
 import com.classes.tutoring_system.dto.LessonResponse;
+import com.classes.tutoring_system.enums.Status;
 import com.classes.tutoring_system.service.LessonService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -31,4 +34,17 @@ public class LessonController {
     public LessonResponse updateLesson(@RequestBody LessonRequest request, @PathVariable Long id){
         return service.updateLesson(request, id);
     }
+    @GetMapping("/api/lesson/student/{studentId}")
+    public List<LessonResponse> getLessonByStudentId(@PathVariable Long id){
+        return service.findLessonByStudentId(id);
+    }
+    @GetMapping("/api/lesson/tutor/{tutorId}")
+    public List<LessonResponse> getLessonByTutorId(@PathVariable Long id){
+        return service.findLessonByTutorId(id);
+    }
+    @PatchMapping("/api/lesson/{id}/status")
+    public LessonResponse updateLessonStatus(@PathVariable Long id, @RequestParam Status status){
+        return service.updateLessonStatus(id, status);
+    }
+
 }
