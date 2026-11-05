@@ -35,12 +35,12 @@ public class LessonController {
         return service.updateLesson(request, id);
     }
     @GetMapping("/api/lesson/student/{studentId}")
-    public List<LessonResponse> getLessonByStudentId(@PathVariable Long id){
-        return service.findLessonByStudentId(id);
+    public List<LessonResponse> getLessonByStudentId(@PathVariable Long studentId){
+        return service.findLessonByStudentId(studentId);
     }
     @GetMapping("/api/lesson/tutor/{tutorId}")
-    public List<LessonResponse> getLessonByTutorId(@PathVariable Long id){
-        return service.findLessonByTutorId(id);
+    public List<LessonResponse> getLessonByTutorId(@PathVariable Long tutorId){
+        return service.findLessonByTutorId(tutorId);
     }
     @PatchMapping("/api/lesson/{id}/status")
     public LessonResponse updateLessonStatus(@PathVariable Long id, @RequestParam Status status){
