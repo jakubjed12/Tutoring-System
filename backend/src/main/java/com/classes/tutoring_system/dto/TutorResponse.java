@@ -1,6 +1,7 @@
 package com.classes.tutoring_system.dto;
 
 import com.classes.tutoring_system.enums.Role;
+import com.classes.tutoring_system.enums.Subject;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;

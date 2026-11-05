@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class TutorService {
@@ -57,4 +59,15 @@ public class TutorService {
         return reposnse;
 
     }
+
+    public List<TutorResponse> getAllTutors(){
+        return tutorRepo.findAll().stream().map(this::toResponse).toList();
+    }
+
+    private TutorResponse toResponse(Tutor t){
+        return new TutorResponse(t.getId(), t.getEmail(), t.getFirstName(), t.getLastName(), t.getSubjects(), t.getHourlyRate(), t.getRole());
+
+    }
+
+
 }

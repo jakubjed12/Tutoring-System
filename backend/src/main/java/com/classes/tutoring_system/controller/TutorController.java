@@ -7,10 +7,13 @@ import com.classes.tutoring_system.service.TutorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 public class TutorController {
     private final TutorService tutorService;
+
 
     @PostMapping("/api/tutors")
     public TutorResponse createTutor(@RequestBody TutorRequest request){
@@ -27,5 +30,9 @@ public class TutorController {
     @PutMapping("/api/tutors/{id}")
     public TutorResponse updateTutor(@RequestBody TutorRequest request, @PathVariable Long id){
         return tutorService.updateTutor(id, request);
+    }
+    @GetMapping("/api/tutors")
+    public List<TutorResponse> getAllTutors(){
+        return tutorService.getAllTutors();
     }
 }

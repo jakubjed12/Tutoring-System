@@ -6,7 +6,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class StudentReposnse {
+public class StudentResponse {
     private Long id;
     private String email;
     private String firstName;
