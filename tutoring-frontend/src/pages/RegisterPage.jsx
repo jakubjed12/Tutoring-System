@@ -73,7 +73,7 @@ function RegisterPage(){
                                 <option value="CHEMIA">Chemia</option>
                                 <option value="BIOLOGIA">Biologia</option>
                                 <option value="JĘZYK_POLSKI">Język polski</option>
-                                <option value="GEOGRAFIA">Geografia</option>
+                                <option value="GEOGRAFIA">Geograia</option>
                             </select>
                             <input type="number" name="hourlyRate" placeholder="Stawka godzinowa" onChange={handleChange} value={form.hourlyRate || ""} required/>
                         </>
