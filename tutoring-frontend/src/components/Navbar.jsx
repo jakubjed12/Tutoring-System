@@ -13,12 +13,13 @@ function Navbar() {
     
     }
     return(
-        <nav style={{textAlign: "center"}}>
+        <nav>
             <Link to="/"><h1 style={{textAlign: "center", fontFamily:"Arial"}}>System korepetycji</h1></Link>
             {isAuthenticated() ? (
                 <div>
                 <span>Rola: {user?.role}</span>
                 <button onClick={handleLogOut}>Wyloguj się</button>
+                <Link to="/my-lessons"><h2>Moje lekcje</h2></Link>
                 </div>
             ) : (
                 <div>

@@ -4,6 +4,7 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import Navbar from './components/Navbar.jsx';
+import StudentLessonsPage from './pages/StudentLessonsPage.jsx';
 
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
           <DashboardPage />
         </ProtectedRoute>
         }/>
+        <Route path="/my-lessons" element={<ProtectedRoute><StudentLessonsPage /></ProtectedRoute>}/>
       <Route path="/register" element={<RegisterPage />} />
     </Routes>
   </BrowserRouter>

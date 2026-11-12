@@ -29,6 +29,7 @@ function StudentDashboard(){
     const handleSubmit = async (e) => {
         e?.preventDefault();
         const user = getAuthUser();
+        const calculatedPrice = (selectedTutor.hourlyRate * (form.durationMin / 60)).toFixed(2);
         try{
            await createLesson({
                 name: form.name,
@@ -74,7 +75,7 @@ function StudentDashboard(){
             {selectedTutor && (
                 <div>
                     <form onSubmit={handleSubmit}>
-                    <h2>Rezerwacja lekcji u: ${selectedTutor.firstName} ${selectedTutor.lastName}</h2>
+                    <h2>Rezerwacja lekcji u: {selectedTutor.firstName} {selectedTutor.lastName}</h2>
                     <input type="name" name="name" placeholder="Temat lekcji" onChange={handleChange} value={form.name || ""} required />
                         <select                                                                                                                                                 
                             value={form.subject}                                                                                                                         
@@ -89,13 +90,13 @@ function StudentDashboard(){
                     </select>
                     <input type="datetime-local" name="startTime" placeholder="Godzina startu: " onChange={handleChange} value={form.startTime || ""} required/>
                     <input type="number" name="durationMin" placeholder="Czas trwania" onChange={handleChange} value={form.durationMin || ""} required/>
-                    <p>Koszt: {(selectedTutor.hourlyRate * (form.durationMin / 60)).toFixed(2)} zł</p>
+                    <p>Koszt: {form.durationMin ? (selectedTutor.hourlyRate * (form.durationMin / 60)).toFixed(2) : 0} zł</p>
                     <button type="submit">Zatwierdź rezerwację</button>
                     <button type="button" onClick={() => setSelectedTutor(null)}>Anuluj</button>
                     </form>
                 </div>
             )}
-            {msg && <p style={{ color: "green" }}>{msg}</p>}.  
+            {msg && <p style={{ color: "green" }}>{msg}</p>} 
             </div>)
 }
 
