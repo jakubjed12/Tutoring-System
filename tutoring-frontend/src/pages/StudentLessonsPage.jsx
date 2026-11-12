@@ -11,7 +11,7 @@ function StudentLessonsPage(){
     const [loading, setLoading] = useState(true);
     const [err, setErr] = useState("");
     const [currentDate, setCurrentDate] = useState(new Date());
-    const [selectedLesson, setSelectedLesson] = useState(null);
+    const [selectedLesson, setSelectedLesson] = useState([]);
 
     useEffect(() => {
         const user = getAuthUser();
@@ -28,23 +28,21 @@ function StudentLessonsPage(){
             return lessonDate.toDateString() === date.toDateString();
         })
     }
- const cancelLesson = async (selectedLesson) => {
-    try {
-        await updateLessonStatus(selectedLesson.id, "CANCELLED");
 
-        setSelectedLesson({ ...selectedLesson, status: "CANCELLED" });
-
-        setLessons(
-            lessons.map((lesson) =>
-                lesson.id === selectedLesson.id
-                    ? { ...lesson, status: "CANCELLED" }
-                    : lesson
-            )
-        );
-    } catch (err) {
-        setErr("Nie udało się zmienić statusu");
-    }
-};
+    const cancelLesson = async (lesson) => {
+        try {
+            await updateLessonStatus(lesson.id, "CANCELLED");
+            setSelectedLesson(selectedLesson.map((l) =>
+                l.id === lesson.id ? { ...l, status: "CANCELLED" } : l
+            ));
+            setLessons(lessons.map((l) =>
+                    l.id === lesson.id ? { ...l, status: "CANCELLED" } : l
+                )
+            );
+        } catch (err) {
+            setErr("Nie udało się zmienić statusu");
+        }
+    };
 
     return (
     <div>
@@ -57,7 +55,7 @@ function StudentLessonsPage(){
             onChange={setCurrentDate}
             onClickDay={(clickedDate) => {
                 const dayLessons = getLessonsForDate(clickedDate);
-                setSelectedLesson(dayLessons.length > 0 ? dayLessons[0] : null);
+                setSelectedLesson(dayLessons);
             }}
             tileContent={({date, view}) => {
                 if(view==='month'){
@@ -70,18 +68,18 @@ function StudentLessonsPage(){
             }
             }
         />
-        {selectedLesson ? (
-            <div style={{border:"1px solid black", padding: "15px", marginTop:"20px"}}>
-                <p><strong>Temat:</strong> {selectedLesson.name}</p>
-                <p><strong>Przedmiot: </strong>{selectedLesson.subject}</p>
-                <p><strong>Korepetytor:</strong> {selectedLesson.tutorSummary?.firstName} {selectedLesson.tutorSummary?.lastName}</p>
-                <p><strong>Data: </strong>{new Date(selectedLesson.startTime).toLocaleString()}</p>
-                <p><strong>Czas trwania:</strong> {selectedLesson.durationMin}</p>
-                <p><strong>Cena: </strong> {selectedLesson.price} zł</p>
-                <p><strong>Status: </strong> {selectedLesson.status}</p>
-                {selectedLesson.status!=="CANCELLED" && <button onClick={() => cancelLesson(selectedLesson)}>Odwołaj lekcje</button>}
+        {selectedLesson.length > 0 ? (selectedLesson.map((lesson) => 
+            <div key={lesson.id} style={{border:"1px solid black", padding: "15px", marginTop:"20px"}}>
+                <p><strong>Temat:</strong> {lesson.name}</p>
+                <p><strong>Przedmiot: </strong>{lesson.subject}</p>
+                <p><strong>Korepetytor:</strong> {lesson.tutorSummary?.firstName} {lesson.tutorSummary?.lastName}</p>
+                <p><strong>Data: </strong>{new Date(lesson.startTime).toLocaleString()}</p>
+                <p><strong>Czas trwania:</strong> {lesson.durationMin}</p>
+                <p><strong>Cena: </strong> {lesson.price} zł</p>
+                <p><strong>Status: </strong> {lesson.status}</p>
+                {lesson.status!=="CANCELLED" && <button onClick={() => cancelLesson(lesson)}>Odwołaj lekcje</button>}
             </div>
-        ) : (
+        )) : (
             <p>Wybierz dzień z kropką w kalendarzu, aby zobaczyć szczegóły</p>
         )}
     </div>
