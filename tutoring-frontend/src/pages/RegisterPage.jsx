@@ -1,6 +1,19 @@
 import { useNavigate, Link } from "react-router-dom";
 import { useState } from "react";
 import { registerStudent, registerTutor } from "../services/authService";
+import logo from '../assets/logo-tutoring.png'
+import './RegisterPage.css';
+
+const SUBJECTS = [
+    { value: "MATEMATYKA", label: "Matematyka" },
+    { value: "JĘZYK_ANGIELSKI", label: "Angielski" },
+    { value: "HISTORIA", label: "Historia" },
+    { value: "FIZYKA", label: "Fizyka" },
+    { value: "CHEMIA", label: "Chemia" },
+    { value: "BIOLOGIA", label: "Biologia" },
+    { value: "JĘZYK_POLSKI", label: "Język polski" },
+    { value: "GEOGRAFIA", label: "Geografia" },
+];
 
 function RegisterPage(){
     const navigate = useNavigate();
@@ -22,28 +35,51 @@ function RegisterPage(){
         }
     }
 
-    const handleRoleChange = (e) => {
-        setRole(e.target.value);
+    const handleCancel = () => {
+        navigate("/login")
+    }
+
+    const handleRoleChange = (newRole) => {
+        setRole(newRole);
         setForm({});
         setErr("")
     }
 
     const handleChange = (e) => {
         setForm({...form, [e.target.name]: e.target.value});
-    } 
+    }
+
+    const toggleSubject = (subjectValue) => {
+        setForm((prev) => {
+            const current = prev.subjects || [];
+            const updated = current.includes(subjectValue)
+                ? current.filter((s) => s !== subjectValue)
+                : [...current, subjectValue];
+            return { ...prev, subjects: updated };
+        });
+    };
 
     return(
-        <div>
-            <h1>Zarejestruj się</h1>
-            <select value={role} onChange={handleRoleChange}>
-                <option value="">Wybierz rolę</option>
-                <option value="STUDENT">Student</option>
-                <option value="TUTOR">Tutor</option>
-            </select>
+        <div className="register-page">
+            <img className="logo-register" src={logo} />
+            
+            <div className="role-switch">
+                <button 
+                type="button" 
+                className={role === "TUTOR" ? "active" : ""}
+                onClick={()=>handleRoleChange("TUTOR")}>
+                    Tutor</button>
+                <button 
+                type="button" 
+                className={role === "STUDENT" ? "active" : ""}
+                onClick={()=>handleRoleChange("STUDENT")}>
+                    Student</button>
+            </div>
 
+            <div className="register-form">
             {role && (
                 <form onSubmit={handleRegister}>
-                    <input type="email" name="email" placeholder="email" onChange={handleChange} value={form.email || ""} required />
+                    <input type="email" name="email" placeholder="Email" onChange={handleChange} value={form.email || ""} required />
                     <input type="text" name="firstName" placeholder="Imie" onChange={handleChange} value={form.firstName || ""} required />
                     <input type="text" name="lastName" placeholder="Nazwisko" onChange={handleChange} value={form.lastName || ""} required />
                     <input type="password" name="password" placeholder="Hasło" onChange={handleChange} value={form.password || ""} required />
@@ -56,32 +92,33 @@ function RegisterPage(){
                     }
                         {role === "TUTOR" && (
                         <>
-                           <select
-                                multiple
-                                value={form.subjects || []}
-                                onChange={(e) =>
-                                    setForm({
-                                        ...form,
-                                         subjects: Array.from(e.target.selectedOptions, (o) => o.value),
-                        })
-                        }       
->
-                                <option value="MATEMATYKA">Matematyka</option>
-                                <option value="JĘZYK_ANGIELSKI">Angielski</option>
-                                <option value="HISTORIA">Historia</option>
-                                <option value="FIZYKA">Fizyka</option>
-                                <option value="CHEMIA">Chemia</option>
-                                <option value="BIOLOGIA">Biologia</option>
-                                <option value="JĘZYK_POLSKI">Język polski</option>
-                                <option value="GEOGRAFIA">Geografia</option>
-                            </select>
+                            <div className="subjects-list">
+                                <p className="subject-info">Wybierz przedmiot:</p>
+                                {SUBJECTS.map((sub) => {
+                                    const isSelected = (form.subjects || []).includes(sub.value);
+                                    return (
+                                        <button
+                                            key={sub.value}
+                                            type="button"
+                                            className={`subject-chip ${isSelected ? "active" : ""}`}
+                                            onClick={() => toggleSubject(sub.value)}
+                                        >
+                                            {sub.label}
+                                        </button>
+                                    );
+                                })}
+                            </div>
                             <input type="number" name="hourlyRate" placeholder="Stawka godzinowa" onChange={handleChange} value={form.hourlyRate || ""} required/>
                         </>
                     )
                     }
-                    <button type="submit">Zarejestruj się</button>
+                    <div className="form-buttons">
+                    <button type="submit" className="register-button">Zarejestruj się</button>
+                    <button type="button" className="cancel-button" onClick={handleCancel}>Anuluj</button>
+                    </div>
                 </form>
             )}
+            </div>
              {err && <p style={{ color: "red" }}>{err}</p>}
         </div>
     )

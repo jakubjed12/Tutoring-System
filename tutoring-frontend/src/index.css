@@ -1,8 +1,15 @@
 :root {
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Inter', sans-serif;
   line-height: 1.5;
   color: #1f2937;
   background: #f9fafb;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 * {

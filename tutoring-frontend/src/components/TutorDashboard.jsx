@@ -39,7 +39,7 @@ function TutorDashboard(){
                     <p><strong>Status: </strong> {lesson.status}</p>
                     {lesson.status === "PENDING" && (
                         <>
-                            <button onClick={() => changeStatus(lesson, "ACCEPTED")}>Zaakceptuj lekcje</button>
+                            <button onClick={() => changeStatus(lesson, "CONFIRMED")}>Zaakceptuj lekcje</button>
                             <button onClick={() => changeStatus(lesson, "CANCELLED")}>Odwołaj lekcje</button>
                         </>
                     )}

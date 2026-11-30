@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { getAuthUser, logout, isAuthenticated } from "../services/auth";
-
+import './Navbar.css';
 
 
 function Navbar() {
@@ -14,7 +14,7 @@ function Navbar() {
     }
     return(
         <nav>
-            <Link to="/"><h1 style={{textAlign: "center", fontFamily:"Arial"}}>System korepetycji</h1></Link>
+            <Link to="/"><h1 style={{textAlign: "center"}}>System korepetycji</h1></Link>
             {isAuthenticated() ? (
                 <div>
                 <span>Rola: {user?.role}</span>

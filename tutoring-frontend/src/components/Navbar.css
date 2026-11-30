@@ -1,0 +1,12 @@
+nav{
+    background-color: aqua;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+nav > div{
+    display: flex;
+    justify-content: right;
+    gap: 2px;
+}

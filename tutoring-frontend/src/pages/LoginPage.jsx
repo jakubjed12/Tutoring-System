@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { login } from "../services/authService.js";
 import { useNavigate } from "react-router-dom";
+import './LoginPage.css';
+import logo from '../assets/logo-tutoring.png'
 
 function LoginPage(){
     const [ email, setEmail ] = useState("");
@@ -20,8 +22,9 @@ function LoginPage(){
         }   
     }
     return(
-        <div style={{   display: "flex", flexDirection: "column", alignItems: "center", gap: "10px"}}>
-        <h1>Logowanie</h1>
+        <div className="login-page">
+        <img class="logo-login" src = {logo} />
+        <div className="login-inputs">
             <input type="email" 
             placeholder="Email"
             value={email}
@@ -32,9 +35,12 @@ function LoginPage(){
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             />
-            <button onClick={handleLogin}>Zaloguj się</button>
+        </div>
+            <div className="buttons">
+            <button className="login-button" onClick={handleLogin}>Zaloguj się</button>
             {err && <p style={{color:"red"}}>{err}</p>}
-            <button onClick={() => navigate("/register")}>Zarejestruj się</button>
+            <button className="login-button" onClick={() => navigate("/register")}>Zarejestruj się</button>
+            </div>        
         </div>
     );
 }
