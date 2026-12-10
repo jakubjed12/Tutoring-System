@@ -4,6 +4,7 @@ import { registerStudent, registerTutor } from "../services/authService";
 import logo from '../assets/logo-tutoring.png'
 import './RegisterPage.css';
 
+
 const SUBJECTS = [
     { value: "MATEMATYKA", label: "Matematyka" },
     { value: "JĘZYK_ANGIELSKI", label: "Angielski" },
@@ -75,8 +76,9 @@ function RegisterPage(){
                 onClick={()=>handleRoleChange("STUDENT")}>
                     Student</button>
             </div>
-
+        {role && (
             <div className="register-form">
+            
             {role && (
                 <form onSubmit={handleRegister}>
                     <input type="email" name="email" placeholder="Email" onChange={handleChange} value={form.email || ""} required />
@@ -118,7 +120,7 @@ function RegisterPage(){
                     </div>
                 </form>
             )}
-            </div>
+            </div>)}
              {err && <p style={{ color: "red" }}>{err}</p>}
         </div>
     )

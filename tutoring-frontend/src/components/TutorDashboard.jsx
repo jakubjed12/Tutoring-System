@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { getLessonByTutor, updateLessonStatus } from "../services/lessonService";
 import { getAuthUser } from "../services/auth";
-
+import logo from '../assets/logo-tutoring.png'
 function TutorDashboard(){
 
     const [lessons, setLessons] = useState([]);
@@ -27,20 +27,16 @@ function TutorDashboard(){
 
     return (
         <div>
+    
             {err && <p style={{color: "red"}}>{err}</p>}
             {lessons.map((lesson) => (
-                <div key={lesson.id} style={{border:"1px solid black", padding: "15px", marginTop:"20px"}}>
-                    <p><strong>Temat:</strong> {lesson.name}</p>
-                    <p><strong>Przedmiot: </strong>{lesson.subject}</p>
-                    <p><strong>Student:</strong> {lesson.studentSummary?.firstName} {lesson.studentSummary?.lastName}</p>
-                    <p><strong>Data: </strong>{new Date(lesson.startTime).toLocaleString()}</p>
-                    <p><strong>Czas trwania:</strong> {lesson.durationMin}</p>
-                    <p><strong>Cena: </strong> {lesson.price} zł</p>
-                    <p><strong>Status: </strong> {lesson.status}</p>
+                <div key={lesson.id} class="lesson-box">
+                    <p class="student-name-list"><strong>Student:</strong> {lesson.studentSummary?.firstName} {lesson.studentSummary?.lastName}</p>
+                    <p class="lesson-date-list"><strong>Data: </strong>{new Date(lesson.startTime).toLocaleString()}</p>
                     {lesson.status === "PENDING" && (
                         <>
-                            <button onClick={() => changeStatus(lesson, "CONFIRMED")}>Zaakceptuj lekcje</button>
-                            <button onClick={() => changeStatus(lesson, "CANCELLED")}>Odwołaj lekcje</button>
+                            <button class="accept-lesson" onClick={() => changeStatus(lesson, "CONFIRMED")}>Zaakceptuj lekcje</button>
+                            <button class="reject-lesson" onClick={() => changeStatus(lesson, "CANCELLED")}>Odwołaj lekcje</button>
                         </>
                     )}
                 </div>

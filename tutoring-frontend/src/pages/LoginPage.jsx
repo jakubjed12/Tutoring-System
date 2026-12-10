@@ -16,7 +16,14 @@ function LoginPage(){
             localStorage.setItem("token", data.token);
             localStorage.setItem("role", data.role);                                                                                                                
             localStorage.setItem("userId", data.id);  
-            navigate("/");
+            localStorage.setItem("firstName", data.firstName);
+            localStorage.setItem("lastName", data.lastName);
+            if(data.role==="STUDENT") {
+                navigate("/student");
+            }else{
+                navigate("/tutor");
+            }
+           
         }catch (err){
             setErr("Nieprawidłowy email lub hasło")
         }   
@@ -38,9 +45,10 @@ function LoginPage(){
         </div>
             <div className="buttons">
             <button className="login-button" onClick={handleLogin}>Zaloguj się</button>
-            {err && <p style={{color:"red"}}>{err}</p>}
+           
             <button className="login-button" onClick={() => navigate("/register")}>Zarejestruj się</button>
-            </div>        
+            </div>    
+            {err && <p style={{color:"red"}}>{err}</p>}    
         </div>
     );
 }

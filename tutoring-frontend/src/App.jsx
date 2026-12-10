@@ -6,6 +6,8 @@ import RegisterPage from './pages/RegisterPage.jsx';
 import Navbar from './components/Navbar.jsx';
 import StudentLessonsPage from './pages/StudentLessonsPage.jsx';
 import './index.css'
+import StudentDashboard from './components/StudentDashboard.jsx';
+import TutorDashboard from './components/TutorDashboard.jsx';
 
 function Layout() {
   const location = useLocation();
@@ -13,12 +15,17 @@ function Layout() {
 
   return (
     <>
-      {!hideNavbar && <Navbar />}
+     {!hideNavbar && <Navbar />}
       <Routes>
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/" element={
+        <Route path="/student" element={
           <ProtectedRoute>
-            <DashboardPage />
+            <StudentDashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/tutor" element={
+          <ProtectedRoute>
+            <TutorDashboard />
           </ProtectedRoute>
         } />
         <Route path="/my-lessons" element={
