@@ -3,6 +3,7 @@ import { getAuthUser, logout, isAuthenticated } from "../services/auth";
 import './Navbar.css';
 import logo from '../assets/logo-tutoring.png'
 import avatar from '../assets/avatar.png'
+import UserMenu from "./UserMenu.jsx";
 
 function Navbar() {
     const user = getAuthUser();
@@ -15,10 +16,17 @@ function Navbar() {
     
     }
     return(
-        <div>
-            <img class="logo-nav-bar" src={logo}/>
-            <p className="nav-name"><strong>{user?.firstName} {user?.lastName}</strong></p>
-            <img class="avatar-nav-bar" src={avatar} />
+        <div className="nav-bar-main-div">
+            <div className="logo-box">
+                <img class="logo-nav-bar" src={logo}/>
+            </div>
+            <div className="avatar-box">
+                <UserMenu firstName={user.firstName}
+                    lastName={user.lastName}
+                    avatarSrc={avatar}
+                    onLogout={() => handleLogOut()}
+                />
+            </div>
         </div>
     )
 }
