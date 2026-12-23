@@ -4,6 +4,7 @@ import { getLessonByStudent } from "../services/lessonService";
 import { updateLessonStatus } from "../services/lessonService";
 import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css';
+import '../pages/StudentLessonsPage.css';
 
 function StudentLessonsPage(){
 
@@ -12,7 +13,20 @@ function StudentLessonsPage(){
     const [err, setErr] = useState("");
     const [currentDate, setCurrentDate] = useState(new Date());
     const [selectedLesson, setSelectedLesson] = useState([]);
+    const now = new Date();
 
+    const upcomingLessons = lessons.filter((l) => l.status !== "CANCELLED" 
+        && new Date(l.startTime) >= now).sort((a,b) => new Date(a.startTime) - new Date(b.startTime))
+
+    const thisMonthLessons = lessons.filter((l) => {
+        const d = new Date(l.startTime);
+        return(
+            l.status !== "CANCELLED" && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()
+        );
+    })
+
+    const totalMinutes = thisMonthLessons.reduce((sum, l) => sum + Number(l.durationMin || 0), 0);
+    const totalPrice = thisMonthLessons.reduce((sum, l) => sum + Number(l.price || 0), 0);
     useEffect(() => {
         const user = getAuthUser();
         if(user?.userId){
@@ -45,8 +59,9 @@ function StudentLessonsPage(){
     };
 
     return (
-    <div>
-        <h1>Moje lekcje</h1>
+    <div className="lessons-page-div">
+        <div className="calendar-box">
+        <h1>Kalendarz</h1>
         {loading && <h2>Ładowanie lekcji...</h2>}
         {err && <p style={{color: "red"}}>{err}</p>}
 
@@ -61,15 +76,32 @@ function StudentLessonsPage(){
                 if(view==='month'){
                     const dayLessons = getLessonsForDate(date);
                     if(dayLessons.length > 0){
-                        return <span style={{color:"blue", display:"block", fontSize:"18px"}}>•</span>
+                        return <span className="lesson-dot" />
                     }
                 }
                 return null;
             }
             }
         />
+        </div>
+        <div className="lessons-right-panel">
+            <div className="stats-row">
+                <div className="stat-card">
+                    <span className="stat-label">Nadchodzące: </span>
+                    <strong className="stat-value"> {upcomingLessons.length}</strong>
+                </div>
+                <div className="stat-card">
+                    <span className="stat-label">W tym miesiącu: </span>
+                    <strong className="stat-value">{(totalMinutes/60).toFixed(1)} h</strong>
+                </div>
+                 <div className="stat-card">
+                    <span className="stat-label">Koszt (miesiąc): </span>
+                    <strong className="stat-value">{(totalPrice).toFixed(2)} zł</strong>
+                </div>
+
+            </div>
         {selectedLesson.length > 0 ? (selectedLesson.map((lesson) => 
-            <div key={lesson.id} style={{border:"1px solid black", padding: "15px", marginTop:"20px"}}>
+            <div className="details-card" key={lesson.id}>
                 <p><strong>Temat:</strong> {lesson.name}</p>
                 <p><strong>Przedmiot: </strong>{lesson.subject}</p>
                 <p><strong>Korepetytor:</strong> {lesson.tutorSummary?.firstName} {lesson.tutorSummary?.lastName}</p>
@@ -77,11 +109,25 @@ function StudentLessonsPage(){
                 <p><strong>Czas trwania:</strong> {lesson.durationMin}</p>
                 <p><strong>Cena: </strong> {lesson.price} zł</p>
                 <p><strong>Status: </strong> {lesson.status}</p>
-                {lesson.status!=="CANCELLED" && <button onClick={() => cancelLesson(lesson)}>Odwołaj lekcje</button>}
+                {lesson.status!=="CANCELLED" && <button className="cancel-button" onClick={() => cancelLesson(lesson)}>Odwołaj lekcje</button>}
             </div>
         )) : (
-            <p>Wybierz dzień z kropką w kalendarzu, aby zobaczyć szczegóły</p>
+            <div className="upcoming-box">
+                <h3>Najbliższe lekcje</h3>
+                {upcomingLessons.length > 0 ? (
+                    upcomingLessons.slice(0, 3).map((lesson) => (
+                        <div className="details-card" key={lesson.id}>
+                            <p><strong>{lesson.name}</strong> ({lesson.subject})</p>
+                            <p>{new Date(lesson.startTime).toLocaleString()}</p>
+                            <p>{lesson.tutorSummary?.firstName} {lesson.tutorSummary?.lastName}</p>
+                        </div>
+                    ))
+                ) : (
+                    <p>Brak nadchodzących lekcji. Wybierz dzień w kalendarzu.</p>
+                )}
+            </div>
         )}
+        </div>
     </div>
     );
 }

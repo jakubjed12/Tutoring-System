@@ -3,7 +3,8 @@ import { User, Settings, LogOut } from 'lucide-react';
 import './UserMenu.css';
 import user from '../assets/user.png'
 import settings from '../assets/settings.png'
-
+import lessons from '../assets/calendar-days.png'
+import list from '../assets/clipboard-list.png'
 
 export default function UserMenu({ firstName, lastName, avatarSrc, onLogout}){
     return(
@@ -24,6 +25,16 @@ export default function UserMenu({ firstName, lastName, avatarSrc, onLogout}){
                     <DropdownMenu.Item className="menu-item" asChild>
                         <a href="/profil"><img src={user} className="icons-img"></img>
                         Profil
+                        </a>
+                    </DropdownMenu.Item>
+                    <DropdownMenu.Item className="menu-item" asChild>
+                        <a href="/my-lessons"><img src={lessons} className="icons-img"></img>
+                        Moje lekcje
+                        </a>
+                    </DropdownMenu.Item>
+                    <DropdownMenu.Item className="menu-item" asChild>
+                        <a href="/student"><img src={list} className="icons-img"></img>
+                        Ogłoszenia
                         </a>
                     </DropdownMenu.Item>
                     <DropdownMenu.Item className="menu-item" asChild>
