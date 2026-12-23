@@ -37,6 +37,6 @@ public class AuthService {
         UserDetails userDetails = customUserDetailsService.loadUserByUsername(user.getEmail());
         String token = jwtService.generateToken(userDetails);
 
-        return new LoginResponse(user.getId(), user.getEmail(), user.getRole(), token);
+        return new LoginResponse(user.getId(), user.getFirstName(), user.getLastName(), user.getEmail(), user.getRole(), token);
     }
 }

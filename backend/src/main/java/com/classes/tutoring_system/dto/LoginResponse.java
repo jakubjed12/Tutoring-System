@@ -10,6 +10,8 @@ import lombok.Setter;
 @AllArgsConstructor
 public class LoginResponse {
     private Long id;
+    private String firstName;
+    private String lastName;
     private String email;
     private Role role;
     private String token;
