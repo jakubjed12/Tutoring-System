@@ -47,7 +47,9 @@ public class StudentService {
     public StudentResponse updateStudent(Long id, StudentRequest request){
         Student s = studentRepo.findById(id).orElseThrow();
         s.setEmail(request.getEmail());
+        if(request.getPassword() != null && !request.getPassword().isBlank()){
         s.setPassword(encoder.encode(request.getPassword()));
+        }
         s.setFirstName(request.getFirstName());
         s.setLastName(request.getLastName());
         s.setEducationLevel(request.getEducationLevel());

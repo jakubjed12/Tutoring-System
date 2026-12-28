@@ -6,8 +6,9 @@ import settings from '../assets/settings.png'
 import lessons from '../assets/calendar-days.png'
 import list from '../assets/clipboard-list.png'
 
-export default function UserMenu({ firstName, lastName, avatarSrc, onLogout}){
+export default function UserMenu({ firstName, lastName, avatarSrc, role, onLogout}){
     return(
+        
         <DropdownMenu.Root>
             <DropdownMenu.Trigger asChild>
                 <button className="use-trigger">
@@ -23,20 +24,22 @@ export default function UserMenu({ firstName, lastName, avatarSrc, onLogout}){
                     <DropdownMenu.Separator className="menu-separator"></DropdownMenu.Separator>
 
                     <DropdownMenu.Item className="menu-item" asChild>
-                        <a href="/profil"><img src={user} className="icons-img"></img>
+                        <a href="/profile"><img src={user} className="icons-img"></img>
                         Profil
                         </a>
                     </DropdownMenu.Item>
                     <DropdownMenu.Item className="menu-item" asChild>
-                        <a href="/my-lessons"><img src={lessons} className="icons-img"></img>
+                        <a href={role==="STUDENT" ? "/my-lessons" : "/tutor"}><img src={lessons} className="icons-img"></img>
                         Moje lekcje
                         </a>
                     </DropdownMenu.Item>
+                    {role === "STUDENT" && (
                     <DropdownMenu.Item className="menu-item" asChild>
                         <a href="/student"><img src={list} className="icons-img"></img>
                         Ogłoszenia
                         </a>
                     </DropdownMenu.Item>
+                    )}
                     <DropdownMenu.Item className="menu-item" asChild>
                         <a href="/ustawienia"><img src={settings} className="icons-img"></img>
                         Ustawienia konta</a>

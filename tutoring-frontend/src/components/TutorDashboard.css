@@ -1,0 +1,208 @@
+.tutor-dashboard-div {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 20px 30px 40px;
+}
+
+.left-side {
+    width: 420px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 20px;
+    padding: 16px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.right-side {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tutor-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.tutor-stat-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tutor-stat-label {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.tutor-stat-value {
+    font-size: 22px;
+    color: #0f172a;
+}
+
+.tutor-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tutor-section h2 {
+    margin: 0;
+    font-size: 25px;
+    color: #1e293b;
+}
+
+.tutor-lesson-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 20px;
+}
+
+.tutor-lesson-card p {
+    margin: 0;
+    color: #334155;
+    font-size: 19px;
+}
+
+.tutor-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.accept-lesson,
+.reject-lesson {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.accept-lesson {
+    background-color: #0f172a;
+    color: #ffffff;
+    border: 1px solid #0f172a;
+}
+
+.accept-lesson:hover {
+    background-color: #1e293b;
+}
+
+.reject-lesson {
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+}
+
+.reject-lesson:hover {
+    background-color: #f1f5f9;
+}
+
+.tutor-lesson-dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin: 3px auto 0;
+    border-radius: 50%;
+    background-color: #0f172a;
+}
+
+.tutor-lesson-dot.pending {
+    background-color: #d97706;
+}
+
+/* Style kalendarza */
+.left-side .react-calendar {
+    width: 100%;
+    border: none;
+    background-color: transparent;
+    font-family: inherit;
+}
+
+.left-side .react-calendar__navigation {
+    display: flex;
+    margin-bottom: 8px;
+}
+
+.left-side .react-calendar__navigation button {
+    min-width: 36px;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    background: none;
+}
+
+.left-side .react-calendar__navigation button:hover,
+.left-side .react-calendar__navigation button:focus {
+    background-color: #f1f5f9;
+}
+
+.left-side .react-calendar__month-view__weekdays {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.left-side .react-calendar__month-view__weekdays abbr {
+    text-decoration: none;
+}
+
+.left-side .react-calendar__tile {
+    padding: 12px 6px;
+    border-radius: 6px;
+    color: #1e293b;
+    font-size: 14px;
+    position: relative;
+}
+
+.left-side .react-calendar__month-view__days__day--weekend {
+    color: #1e293b;
+}
+
+.left-side .react-calendar__month-view__days__day--neighboringMonth {
+    color: #94a3b8;
+}
+
+.left-side .react-calendar__tile:enabled:hover,
+.left-side .react-calendar__tile:enabled:focus {
+    background-color: #f1f5f9;
+}
+
+.left-side .react-calendar__tile--now {
+    background-color: #f1f5f9;
+    font-weight: 600;
+}
+
+.left-side .react-calendar__tile--active,
+.left-side .react-calendar__tile--active:enabled:hover,
+.left-side .react-calendar__tile--active:enabled:focus {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+.left-side .react-calendar__tile--active .tutor-lesson-dot {
+    background-color: #ffffff;
+}
+
+.left-side .react-calendar__tile--active .tutor-lesson-dot.pending {
+    background-color: #fbbf24;
+}

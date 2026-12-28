@@ -1,0 +1,129 @@
+.settings-box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-box h3{
+    font-size: 50px;
+}
+
+.settings-form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.settings-form input{
+    border: 1px solid #cbd5e1;
+    height: 40px;
+    width: 450px;
+    border-radius: 5px;
+    font-size: 15px;
+
+}
+
+.settings-form > button{
+    border: 1px solid #1e293b;
+    background-color: #1e293b;
+    color: #cbd5e1;
+    height: 40px;
+    width: 450px;
+    border-radius: 5px;
+    font-size: 15px;
+
+}
+
+.settings-form > button:hover{
+    border: 1px solid #cbd5e1;
+    background-color: #cbd5e1;
+    color: #1e293b;
+    height: 40px;
+    width: 450px;
+    border-radius: 5px;
+    font-size: 15px;
+
+}
+
+
+
+.password-change-form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.password-change-form > input{
+    border: 1px solid #cbd5e1;
+    height: 40px;
+    width: 450px;
+    border-radius: 5px;
+    font-size: 15px;
+
+}
+
+.password-change-form > button{
+    border: 1px solid #1e293b;
+    background-color: #1e293b;
+    color: #cbd5e1;
+    height: 40px;
+    width: 450px;
+    border-radius: 5px;
+    font-size: 15px;
+
+}
+
+.password-change-form button:hover{
+    border: 1px solid #cbd5e1;
+    background-color: #cbd5e1;
+    color: #1e293b;
+    height: 40px;
+    width: 450px;
+    border-radius: 5px;
+    font-size: 15px;
+
+}
+
+.tutor-fields{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 450px;
+}
+
+.subjects-grid{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.subject-chip {
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.subject-chip:hover {
+    background-color: #f1f5f9;
+}
+
+.subject-chip.active {
+    background-color: #1e293b;
+    border-color: #1e293b;
+    color: #ffffff;
+}
+
+.subject-chip.active:hover {
+    background-color: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+}

@@ -116,7 +116,7 @@ function RegisterPage(){
                     }
                     <div className="form-buttons">
                     <button type="submit" className="register-button">Zarejestruj się</button>
-                    <button type="button" className="cancel-button" onClick={handleCancel}>Anuluj</button>
+                    <button type="button" className="cancel-button-register" onClick={handleCancel}>Anuluj</button>
                     </div>
                 </form>
             )}

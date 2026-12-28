@@ -8,6 +8,8 @@ import StudentLessonsPage from './pages/StudentLessonsPage.jsx';
 import './index.css'
 import StudentDashboard from './components/StudentDashboard.jsx';
 import TutorDashboard from './components/TutorDashboard.jsx';
+import ProfilePage from './pages/ProfilePage.jsx';
+import SettingsPage from './pages/SettingsPage.jsx';
 
 function Layout() {
   const location = useLocation();
@@ -33,7 +35,19 @@ function Layout() {
             <StudentLessonsPage />
           </ProtectedRoute>
         } />
+        <Route path="/ustawienia" element={
+          <ProtectedRoute>
+            <SettingsPage />
+          </ProtectedRoute>
+        }
+        />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/profile" element={
+          <ProtectedRoute>
+            <ProfilePage />
+          </ProtectedRoute>
+          } />
+          
       </Routes>
     </>
   );

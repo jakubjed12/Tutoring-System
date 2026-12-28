@@ -24,6 +24,7 @@ function Navbar() {
                 <UserMenu firstName={user.firstName}
                     lastName={user.lastName}
                     avatarSrc={avatar}
+                    role={user.role}
                     onLogout={() => handleLogOut()}
                 />
             </div>

@@ -48,7 +48,9 @@ public class TutorService {
     public TutorResponse updateTutor(Long id, TutorRequest request){
         Tutor t = tutorRepo.findById(id).orElseThrow();
         t.setEmail(request.getEmail());
+        if(request.getPassword() != null && !request.getPassword().isBlank()){
         t.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
         t.setFirstName(request.getFirstName());
         t.setLastName(request.getLastName());
         t.setSubjects(request.getSubjects());
