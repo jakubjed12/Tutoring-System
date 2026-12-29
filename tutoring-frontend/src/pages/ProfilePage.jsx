@@ -5,18 +5,20 @@ import { getAuthUser } from "../services/auth";
 import { getStudentById } from "../services/studentService";
 import { getTutorById } from "../services/tutorService";
 import { useState, useEffect } from "react";           
+import Toast from "../components/Toast";
 
 function ProfilePage(){
     const [profile, setProfile] = useState(null);
     const user = getAuthUser();
+    const [err, setErr] = useState("")
 
     useEffect(() => {                                                                                                                                 
     if (!user?.userId) return;                                                                                                                    
                                                                                                                                                           
         if (user.role === "STUDENT") {                                                                                                                
-            getStudentById(user.userId).then(setProfile);                                                                                             
+            getStudentById(user.userId).then(setProfile).catch(() => setErr("Nie udało sie pobrać profilu"));                                                                                             
         } else if (user.role === "TUTOR") {                                                                                                           
-            getTutorById(user.userId).then(setProfile);                                                                                               
+            getTutorById(user.userId).then(setProfile).catch(() => setErr("Nie udało sie pobrać profilu"));                                                                                               
         }                                                                                                                                             
     }, []);       
     return(
@@ -55,6 +57,8 @@ function ProfilePage(){
                 <div className="edit-profile-box">
                 <Link to="/ustawienia">Edytuj profil</Link>
                 </div>
+
+                <Toast msg={err} type="error" onClose={() => setErr("")} />
             </div>
         </div>
         

@@ -1,5 +1,5 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { User, Settings, LogOut } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import './UserMenu.css';
 import user from '../assets/user.png'
 import settings from '../assets/settings.png'

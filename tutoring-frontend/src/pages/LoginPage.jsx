@@ -3,6 +3,7 @@ import { login } from "../services/authService.js";
 import { useNavigate } from "react-router-dom";
 import './LoginPage.css';
 import logo from '../assets/logo-tutoring.png'
+import Toast from "../components/Toast.jsx"
 
 function LoginPage(){
     const [ email, setEmail ] = useState("");
@@ -48,7 +49,7 @@ function LoginPage(){
            
             <button className="login-button" onClick={() => navigate("/register")}>Zarejestruj się</button>
             </div>    
-            {err && <p style={{color:"red"}}>{err}</p>}    
+            <Toast msg={err} type="error" onClose={() => setErr("")} />
         </div>
     );
 }

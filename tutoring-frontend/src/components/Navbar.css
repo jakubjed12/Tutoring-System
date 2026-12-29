@@ -1,17 +1,19 @@
 .nav-bar-main-div{
     position: relative;
     gap: 21px;
-    width: 100%;
+    min-width: 100%;
     height: 150px;
+    margin-bottom: 0xp;
 
 }
 
 .logo-box{
     position: absolute;
     width: 10px;
-    left: 41.3%;
+    left: 38.8%;
     top: 50%;
     transform: translate(-50%, -50%);
+    margin-bottom: 0px;
 }
 
 .avatar-box{

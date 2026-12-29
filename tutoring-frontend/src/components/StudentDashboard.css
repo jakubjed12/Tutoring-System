@@ -3,7 +3,7 @@
 }
 .dashboard-layout{
     display: flex;
-    align-self: flex-start;
+    align-items: flex-start;
     gap: 40px;
     padding-right: 20px;
 }

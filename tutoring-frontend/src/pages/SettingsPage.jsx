@@ -3,6 +3,7 @@ import { getAuthUser } from "../services/auth";
 import { getStudentById, updateStudent } from "../services/studentService";                                                                                          
 import { getTutorById, updateTutor } from "../services/tutorService";  
 import "../pages/SettingsPage.css";
+import Toast from "../components/Toast";
 
 function SettingsPage(){
 
@@ -29,17 +30,7 @@ function SettingsPage(){
             setErr("Nie udało się zaktualizować profilu");
         }
     }
-
-    useEffect(() => {                                                                                                                                     
-        if (!err && !msg) return;                                                                                                                         
-                                                                                                                                                          
-        const timer = setTimeout(() => {                                                                                                                  
-            setErr("");                                                                                                                                   
-            setMsg("");                                                                                                                                   
-        }, 3000);                                                                                                      
-                                                                                                                                                          
-        return () => clearTimeout(timer);                                                                                                                 
-    }, [err, msg]);         
+      
 
      const SUBJECTS = [                                                                                                                                    
         { value: "MATEMATYKA", label: "Matematyka" },                                                                                                     
@@ -56,9 +47,9 @@ function SettingsPage(){
         if (!user?.userId) return;                                                                                                                    
                                                                                                                                                               
             if (user.role === "STUDENT") {                                                                                                                
-                getStudentById(user.userId).then(setForm);                                                                                             
+                getStudentById(user.userId).then(setForm).catch(() => setErr("Nie udało sie wczytać profilu"));                                                                                             
             } else if (user.role === "TUTOR") {                                                                                                           
-                getTutorById(user.userId).then(setForm);                                                                                               
+                getTutorById(user.userId).then(setForm).catch(() => setErr("Nie udało sie wczytać profilu"));                                                                                               
             }                                                                                                                                             
         }, []);       
     
@@ -148,8 +139,8 @@ function SettingsPage(){
                 value={repeatedPassword} onChange={(e) => setRepeatedPassword(e.target.value)} />
                 <button className="submit-form-button" type="submit">Zmień hasło</button>
             </form>
-            {err && <p>{err}</p>}
-            {msg && <p>{msg}</p>}
+            <Toast msg={err} type="error" onClose={() => setErr("")}/>
+            <Toast msg={msg} type="success" onClose={() => setMsg("")}/>
         </div>
     )
 }

@@ -2,11 +2,12 @@ import { useState, useEffect } from "react";
 import { getTutors } from "../services/tutorService";
 import { getAuthUser } from "../services/auth";
 import { createLesson } from "../services/lessonService";
-import "../components/StudentDashboard.css"
-import { Link } from "react-router-dom";
 import "react-calendar/dist/Calendar.css";
 import Calendar from "react-calendar";
+import "../components/StudentDashboard.css"
+import { Link } from "react-router-dom";
 import { getLessonByStudent } from "../services/lessonService";
+import Toast from "./Toast";
 
 
 function StudentDashboard(){
@@ -134,7 +135,7 @@ function StudentDashboard(){
                     </div>
                 </div>
             )}
-            {msg && <p style={{ color: "green" }}>{msg}</p>} 
+            <Toast msg={msg} type="success" onClose={() => setMsg("")} />
             </div>)
 }
 

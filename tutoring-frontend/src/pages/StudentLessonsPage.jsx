@@ -5,6 +5,7 @@ import { updateLessonStatus } from "../services/lessonService";
 import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css';
 import '../pages/StudentLessonsPage.css';
+import Toast from "../components/Toast";
 
 function StudentLessonsPage(){
 
@@ -63,7 +64,7 @@ function StudentLessonsPage(){
         <div className="calendar-box">
         <h1>Kalendarz</h1>
         {loading && <h2>Ładowanie lekcji...</h2>}
-        {err && <p style={{color: "red"}}>{err}</p>}
+        <Toast msg={err} type="error" onClose={() => setErr("")} />
 
         <Calendar 
             value={currentDate}

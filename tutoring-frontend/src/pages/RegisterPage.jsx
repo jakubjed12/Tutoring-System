@@ -3,6 +3,7 @@ import { useState } from "react";
 import { registerStudent, registerTutor } from "../services/authService";
 import logo from '../assets/logo-tutoring.png'
 import './RegisterPage.css';
+import Toast from "../components/Toast.jsx"
 
 
 const SUBJECTS = [
@@ -102,7 +103,7 @@ function RegisterPage(){
                                         <button
                                             key={sub.value}
                                             type="button"
-                                            className={`subject-chip ${isSelected ? "active" : ""}`}
+                                            className={`subject-chip-register ${isSelected ? "active" : ""}`}
                                             onClick={() => toggleSubject(sub.value)}
                                         >
                                             {sub.label}
@@ -121,7 +122,7 @@ function RegisterPage(){
                 </form>
             )}
             </div>)}
-             {err && <p style={{ color: "red" }}>{err}</p>}
+            <Toast msg={err} type="error" onClose={() => setErr("")} />
         </div>
     )
 

@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -27,7 +28,7 @@ public class DataInitializer implements CommandLineRunner {
     private final PasswordEncoder passwordEncoder;
             @Override                                                                                                                                           
         public void run(String... args) throws Exception {
-            if (lessonRepo.count() > 3) {                                                                                                                   
+            if (tutorRepo.count() > 0) {                                                                                                                   
                 return;                                                                                                                                     
             }                                                                                                                                               
                                                                                                                                                             
@@ -75,21 +76,23 @@ public class DataInitializer implements CommandLineRunner {
             tutorScience = tutorRepo.save(tutorScience);                                                                                                    
                                                                                                                                                             
 
+            LocalDate today = LocalDate.now();
+
             List<Lesson> mockLessons = List.of(
-                    createLesson("Równania kwadratowe", tutorMath, student, Subject.MATEMATYKA,                                                             
-                            LocalDateTime.of(2026, 11, 14, 14, 0), 60, new BigDecimal("80.00"), Status.CONFIRMED),
+                    createLesson("Równania kwadratowe", tutorMath, student, Subject.MATEMATYKA,
+                            today.plusDays(1).atTime(14, 0), 60, new BigDecimal("80.00"), Status.CONFIRMED),
 
-                    createLesson("Gramatyka angielska - Present Perfect", tutorEnglish, student, Subject.JĘZYK_ANGIELSKI,                                   
-                            LocalDateTime.of(2026, 11, 18, 10, 0), 90, new BigDecimal("150.00"), Status.PENDING),                                           
+                    createLesson("Gramatyka angielska - Present Perfect", tutorEnglish, student, Subject.JĘZYK_ANGIELSKI,
+                            today.plusDays(2).atTime(10, 0), 90, new BigDecimal("150.00"), Status.PENDING),
 
-                    createLesson("Zasady dynamiki Newtona", tutorMath, student, Subject.FIZYKA,                                                             
-                            LocalDateTime.of(2026, 11, 18, 16, 30), 60, new BigDecimal("80.00"), Status.CONFIRMED),                                         
+                    createLesson("Zasady dynamiki Newtona", tutorMath, student, Subject.FIZYKA,
+                            today.plusDays(2).atTime(16, 30), 60, new BigDecimal("80.00"), Status.CONFIRMED),
 
-                    createLesson("Wiązania chemiczne", tutorScience, student, Subject.CHEMIA,                                                               
-                            LocalDateTime.of(2026, 11, 23, 12, 0), 45, new BigDecimal("67.50"), Status.CANCELLED),                                          
+                    createLesson("Wiązania chemiczne", tutorScience, student, Subject.CHEMIA,
+                            today.plusDays(4).atTime(12, 0), 45, new BigDecimal("67.50"), Status.CANCELLED),
 
-                    createLesson("Genetyka klasyczna", tutorScience, student, Subject.BIOLOGIA,                                                             
-                            LocalDateTime.of(2026, 11, 28, 15, 0), 60, new BigDecimal("90.00"), Status.PENDING)                                             
+                    createLesson("Genetyka klasyczna", tutorScience, student, Subject.BIOLOGIA,
+                            today.plusDays(6).atTime(15, 0), 60, new BigDecimal("90.00"), Status.PENDING)
             );                                                                                                                                              
                                                                                                                                                             
             lessonRepo.saveAll(mockLessons);                                                                                                                

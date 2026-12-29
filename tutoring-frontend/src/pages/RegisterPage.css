@@ -77,14 +77,14 @@
    
 }  
 
-.subject-chip{
+.subject-chip-register{
     background-color: white;
     border: #CBD5E1 solid 1px;
     border-radius: 6px;
     margin: 2px;
 }
 
-.subject-chip.active{
+.subject-chip-register.active{
     color: #CBD5E1;
     background-color: #1e293b;
     border: #1e293b solid 1px;

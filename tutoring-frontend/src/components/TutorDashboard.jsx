@@ -4,6 +4,7 @@ import { getAuthUser } from "../services/auth";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import './TutorDashboard.css'
+import Toast from "../components/Toast.jsx"
 
 function TutorDashboard(){
 
@@ -23,16 +24,7 @@ function TutorDashboard(){
         }
     }, []);
 
-    useEffect(() => {                                                                                                                                     
-        if (!err) return;                                                                                                                         
-                                                                                                                                                          
-        const timer = setTimeout(() => {                                                                                                                  
-            setErr("");                                                                                                                                                                                                                                                                  
-        }, 3000);                                                                                                      
-                                                                                                                                                          
-        return () => clearTimeout(timer);                                                                                                                 
-    }, [err]);
-    
+
     const now = new Date();                                                                                                                               
                                                                                                                                                           
     const pendingLessons = lessons                                                                                                                        
@@ -97,7 +89,7 @@ function TutorDashboard(){
             </div>
 
             <div className="right-side">
-                {err && <p style={{color: "red", margin: 0}}>{err}</p>}
+                <Toast msg={err} type="error" onClose={() => setErr("")} />
                 {loading && <p style={{margin: 0}}>Ładowanie....</p>}
                 <div className="tutor-stats-row">
                     <div className="tutor-stat-card">
@@ -169,7 +161,6 @@ function TutorDashboard(){
                                                                                                                                     
                         ))}  
                     </section>                         
-    
             </div>
         </div>
 
